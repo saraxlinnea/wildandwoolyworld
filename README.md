@@ -4,7 +4,7 @@ Portfolio site for Birgitta Bower: Needle-felted fiber art of the California coa
 
 ## Live site
 - **Production (current):** [https://www.wildandwoolyworld.com/](https://www.wildandwoolyworld.com/)
-- **This rebuild (code):** [https://github.com/saraxlinnea/wildandwoolyworld](https://github.com/saraxlinnea/wildandwoolyworld)
+- **This rebuild (code):** [[https://github.com/saraxlinnea/wildandwoolyworld](https://github.com/saraxlinnea/wildandwoolyworld)](https://saraxlinnea.github.io/wildandwoolyworld/)
 
 ## Site structure
 
