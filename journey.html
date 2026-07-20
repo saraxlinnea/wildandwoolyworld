@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art Journey — Wild and Wooly World</title>
+  <meta name="description" content="An art journey north to south along the California coast — every needle-felt landscape by Birgitta Bower at full scale, with detail views.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-nav.css">
+  <style>
+    :root {
+      --ink: #1a1a18;
+      --fog: #f7f6f3;
+      --ocean: #6a9bb8;
+      --sand: #c9b48a;
+      --muted: rgba(255, 255, 255, 0.55);
+      --display: 'Cormorant Garamond', Georgia, serif;
+      --body: 'DM Sans', system-ui, sans-serif;
+      --gap: clamp(1rem, 2.5vw, 1.75rem);
+      --max: 1180px;
+      --nav-h: 64px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      color: var(--fog);
+      background: var(--ink);
+      line-height: 1.55;
+      padding-top: var(--nav-h);
+    }
+    a { color: var(--sand); text-decoration: none; }
+    a:hover { opacity: 0.85; }
+
+    .journey-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .journey-bg svg {
+      position: absolute;
+      right: -8%;
+      bottom: -5%;
+      width: min(72vw, 920px);
+      height: auto;
+      opacity: 0.07;
+    }
+    .journey-bg .coast-land { fill: rgba(255, 255, 255, 0.35); }
+    .journey-bg .coast-bay { fill: rgba(106, 155, 184, 0.25); }
+    .journey-bg .coast-inland { fill: rgba(255, 255, 255, 0.12); }
+
+    .journey-layout {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gap) calc(var(--gap) * 2.5);
+      display: grid;
+      grid-template-columns: min(188px, 20%) 1fr;
+      gap: var(--gap);
+      align-items: start;
+    }
+
+    .journey-index {
+      position: sticky;
+      top: calc(var(--nav-h) + 0.75rem);
+      padding: 0.5rem 0;
+    }
+    .journey-direction-toggle {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--sand);
+      font-family: var(--body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.5rem 0.65rem;
+      margin-bottom: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .journey-direction-toggle:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .journey-index ol {
+      list-style: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .journey-index a {
+      display: block;
+      padding: 0.35rem 0 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.42);
+      border-left: 2px solid transparent;
+      margin-left: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .journey-index a:hover { color: var(--fog); }
+    .journey-index a.active {
+      color: var(--sand);
+      border-left-color: var(--sand);
+    }
+    .journey-index .count {
+      display: block;
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.26);
+      margin-top: 0.05rem;
+    }
+
+    .journey-main { min-width: 0; }
+
+    .journey-intro {
+      padding: 1.25rem 0 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1.25rem;
+    }
+    .journey-intro h1 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      font-weight: 300;
+      line-height: 1.12;
+      margin-bottom: 0.45rem;
+    }
+    .journey-intro h1 em { font-style: italic; color: var(--sand); }
+    .journey-intro p {
+      color: var(--muted);
+      font-weight: 300;
+      font-size: 0.92rem;
+      max-width: 520px;
+      line-height: 1.65;
+    }
+
+    .journey-region {
+      margin-bottom: 1.75rem;
+      scroll-margin-top: calc(var(--nav-h) + 0.75rem);
+    }
+    .journey-region-header {
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .journey-region-header h2 {
+      font-family: var(--display);
+      font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+      font-weight: 300;
+      margin-bottom: 0.2rem;
+    }
+    .journey-region-header p {
+      color: var(--muted);
+      font-weight: 300;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .journey-piece {
+      margin-bottom: 1.1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      scroll-margin-top: calc(var(--nav-h) + 0.5rem);
+    }
+    .journey-piece:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .journey-piece-head {
+      margin-bottom: 0.5rem;
+    }
+    .journey-piece-head h3 {
+      font-family: var(--display);
+      font-size: clamp(1.15rem, 2vw, 1.35rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 0.1rem;
+    }
+    .journey-piece-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .journey-piece-meta .sold { color: rgba(201, 180, 138, 0.7); font-style: italic; }
+    .journey-piece-meta .price { color: var(--sand); font-weight: 500; }
+
+    .journey-piece-body {
+      display: grid;
+      gap: 0.65rem 0.85rem;
+      align-items: start;
+    }
+    .journey-piece-body.layout-wide {
+      grid-template-columns: 1.4fr 1fr;
+    }
+    .journey-piece-body.layout-stack {
+      grid-template-columns: 1fr;
+    }
+
+    .journey-hero {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 0.4rem;
+    }
+    .journey-hero img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: min(68vh, 640px);
+      object-fit: contain;
+      margin: 0 auto;
+      cursor: zoom-in;
+    }
+
+    .journey-side { min-width: 0; }
+    .journey-desc {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.76);
+      margin-bottom: 0.5rem;
+    }
+    .journey-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .journey-actions a { color: var(--ocean); }
+
+    .journey-details {
+      margin-top: 0.55rem;
+    }
+    .journey-details-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .journey-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 0.4rem;
+    }
+    .journey-detail-grid img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .journey-detail-grid img:hover { opacity: 0.88; }
+
+    .journey-viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(26, 26, 24, 0.96);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      cursor: zoom-out;
+    }
+    .journey-viewer.open { display: flex; }
+    .journey-viewer img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .journey-viewer-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    @media (max-width: 900px) {
+      .journey-layout { grid-template-columns: 1fr; }
+      .journey-index {
+        position: static;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: 0.75rem;
+      }
+      .journey-direction-toggle { width: auto; display: inline-block; }
+      .journey-index ol {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.85rem;
+        border: none;
+      }
+      .journey-index a { padding: 0.25rem 0; border: none; margin: 0; }
+      .journey-index .count { display: none; }
+      .journey-piece-body.layout-wide { grid-template-columns: 1fr; }
+      .journey-bg svg { right: -20%; opacity: 0.05; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="journey-bg" id="journey-bg" aria-hidden="true">
+  <svg id="journey-coast-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">Wild <span>&amp;</span> Wooly World</a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-menu">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="journey.html" aria-current="page">Art Journey</a></li>
+      <li><a href="index.html#places">Places</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#shows">Shows</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="journey-layout">
+  <aside class="journey-index" id="journey-index" aria-label="Regions"></aside>
+  <main class="journey-main" id="journey-main"></main>
+</div>
+
+<div class="journey-viewer" id="journey-viewer" onclick="closeJourneyViewer(event)">
+  <button type="button" class="journey-viewer-close" onclick="closeJourneyViewer()" aria-label="Close">&times;</button>
+  <img id="journey-viewer-img" src="" alt="">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="works.js"></script>
+<script src="journey.js"></script>
+<script src="geo/map-project.js"></script>
+<script>
+  const DIRECTION_LABELS = {
+    'north-south': 'North \u2192 South',
+    'south-north': 'South \u2192 North',
+  };
+
+  let journeyDirection = sessionStorage.getItem('journey-direction') || 'north-south';
+  if (journeyDirection !== 'north-south' && journeyDirection !== 'south-north') {
+    journeyDirection = 'north-south';
+  }
+  let scrollSpyObserver = null;
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function pieceMetaLine(w) {
+    const parts = [];
+    if (w.dimensions) parts.push(escapeHtml(w.dimensions) + '&quot;');
+    if (w.status === 'sold') {
+      parts.push('<span class="sold">Sold</span>');
+    } else if (w.price) {
+      parts.push('<span class="price">$' + w.price.toLocaleString() + '</span>');
+    } else {
+      parts.push('<span class="sold">Inquire</span>');
+    }
+    parts.push(escapeHtml(w.section));
+    return parts.join(' &middot; ');
+  }
+
+  function introCopy() {
+    if (journeyDirection === 'south-north') {
+      return 'Scroll south to north along the California coast — every piece at full scale, with detail views. '
+        + WORKS.filter(w => w.image).length + ' works.';
+    }
+    return 'Scroll north to south along the California coast — every piece at full scale, with detail views. '
+      + WORKS.filter(w => w.image).length + ' works.';
+  }
+
+  function renderPiece(w) {
+    const slug = journeyWorkSlug(w.title);
+    const layout = journeyPieceLayout(w.dimensions);
+    const extras = (w.imageUrls && w.imageUrls.length > 1) ? w.imageUrls.slice(1) : [];
+
+    const detailHtml = extras.length
+      ? `<div class="journey-details">
+          <div class="journey-details-label">More views (${extras.length})</div>
+          <div class="journey-detail-grid">
+            ${extras.map(url =>
+              `<img src="${url}" alt="${escapeHtml(w.title)} detail" loading="lazy" onclick="openJourneyViewer('${url}')">`
+            ).join('')}
+          </div>
+        </div>`
+      : '';
+
+    return `
+      <article class="journey-piece" id="piece-${slug}">
+        <header class="journey-piece-head">
+          <h3>${escapeHtml(w.title)}</h3>
+          <p class="journey-piece-meta">${pieceMetaLine(w)}</p>
+        </header>
+        <div class="journey-piece-body layout-${layout}">
+          <div class="journey-hero">
+            <img src="${w.imageUrl}" alt="${escapeHtml(w.title)}" loading="lazy"
+              onclick="openJourneyViewer('${w.imageUrl}')">
+          </div>
+          <div class="journey-side">
+            ${w.description ? `<p class="journey-desc">${escapeHtml(w.description)}</p>` : ''}
+            <div class="journey-actions">
+              <a href="index.html#work/${slug}">Open in gallery</a>
+              ${w.status !== 'sold' && w.price ? '<a href="index.html#contact">Inquire</a>' : ''}
+            </div>
+          </div>
+        </div>
+        ${detailHtml}
+      </article>`;
+  }
+
+  function renderJourney() {
+    const plan = buildJourney(WORKS, journeyDirection);
+    const indexEl = document.getElementById('journey-index');
+    const mainEl = document.getElementById('journey-main');
+
+    indexEl.innerHTML = `
+      <button type="button" class="journey-direction-toggle" id="journey-direction" aria-label="Toggle scroll direction">
+        ${DIRECTION_LABELS[journeyDirection]}
+      </button>
+      <ol>
+        ${plan.map(r =>
+          `<li><a href="#region-${r.id}" data-region="${r.id}">
+            ${escapeHtml(r.label)}
+            <span class="count">${r.works.length} piece${r.works.length === 1 ? '' : 's'}</span>
+          </a></li>`
+        ).join('')}
+      </ol>`;
+
+    mainEl.innerHTML = `
+      <header class="journey-intro">
+        <h1>Art <em>journey</em></h1>
+        <p>${introCopy()}</p>
+      </header>
+      ${plan.map(r => `
+        <section class="journey-region" id="region-${r.id}">
+          <div class="journey-region-header">
+            <h2>${escapeHtml(r.label)}</h2>
+            <p>${escapeHtml(r.lead)}</p>
+          </div>
+          ${r.works.map(renderPiece).join('')}
+        </section>
+      `).join('')}`;
+
+    document.getElementById('journey-direction').addEventListener('click', toggleDirection);
+    initScrollSpy();
+  }
+
+  function toggleDirection() {
+    journeyDirection = journeyDirection === 'north-south' ? 'south-north' : 'north-south';
+    sessionStorage.setItem('journey-direction', journeyDirection);
+    renderJourney();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function initScrollSpy() {
+    if (scrollSpyObserver) scrollSpyObserver.disconnect();
+    const links = document.querySelectorAll('.journey-index a[data-region]');
+    const regions = [...document.querySelectorAll('.journey-region')];
+    if (!regions.length) return;
+
+    scrollSpyObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id.replace('region-', '');
+        links.forEach(a => a.classList.toggle('active', a.dataset.region === id));
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+    regions.forEach(el => scrollSpyObserver.observe(el));
+    if (links[0]) links[0].classList.add('active');
+  }
+
+  function initCoastBackground() {
+    Promise.all([
+      fetch('geo/coast.geojson').then(r => r.json()),
+      fetch('geo/bay.geojson').then(r => r.json()),
+    ]).then(([coast, bay]) => {
+      MapProject.init(coast, bay, WORKS);
+      if (!MapProject.isReady()) return;
+      const svg = document.getElementById('journey-coast-svg');
+      svg.setAttribute('viewBox', MapProject.getViewBox());
+      svg.innerHTML =
+        '<path class="coast-inland" d="' + MapProject.getInlandPath() + '"></path>' +
+        (MapProject.getBayPath() ? '<path class="coast-bay" d="' + MapProject.getBayPath() + '"></path>' : '') +
+        '<path class="coast-land" d="' + MapProject.getLandPath() + '"></path>';
+    }).catch(err => console.warn('Coast background unavailable:', err));
+  }
+
+  function openJourneyViewer(src) {
+    document.getElementById('journey-viewer-img').src = src;
+    document.getElementById('journey-viewer').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeJourneyViewer(e) {
+    if (e && e.target !== document.getElementById('journey-viewer') &&
+        !e.target.classList.contains('journey-viewer-close')) return;
+    document.getElementById('journey-viewer').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeJourneyViewer();
+  });
+
+  renderJourney();
+  initCoastBackground();
+
+  const navToggle = document.getElementById('nav-toggle');
+  const navMenu = document.getElementById('nav-menu');
+  if (navToggle && navMenu) {
+    navToggle.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    navMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Open menu');
+      });
+    });
+  }
+</script>
+</body>
+</html>

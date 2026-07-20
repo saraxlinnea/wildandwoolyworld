@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Places — Wild and Wooly World</title>
+<script src="../works.js"></script>
+<script src="./map-geo.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #f5f0e8; }
+    * { -webkit-font-smoothing: antialiased; }
+    ::selection { background: #b54a2a; color: #f5f0e8; }
+  </style>
+</helmet>
+
+<div style="{{ rootStyle }}">
+
+  <sc-if value="{{ showHeader }}" hint-placeholder-val="{{ true }}">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:clamp(14px,2vw,22px) clamp(18px,3vw,36px);background:#f5f0e8;border-bottom:1px solid rgba(26,26,24,.08);flex:none;">
+    <a href="../index.html#places" style="font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#2b5c7a;font-weight:600;text-decoration:none">&larr; Back to site</a>
+    <div style="font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(26,26,24,.45)">{{ pinCount }} works mapped</div>
+  </header>
+  </sc-if>
+
+  <div style="{{ bodyStyle }}">
+
+  <!-- MAP REGION (full size) -->
+  <div style="{{ mapStyle }}">
+    <div style="{{ frameStyle }}">
+      <img src="coastline_check.svg" alt="Map of the San Mateo coast" draggable="false" style="display:block; width:100%; height:100%; object-fit:fill; user-select:none;">
+
+      <sc-for list="{{ pins }}" as="pin" hint-placeholder-count="28">
+        <div role="button" aria-label="{{ pin.title }}" title="{{ pin.title }}" onClick="{{ pin.select }}" style="position:absolute; left:{{ pin.left }}%; top:{{ pin.top }}%; width:2.5%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; background:{{ pin.fill }}; box-shadow:{{ pin.shadow }}; cursor:pointer; box-sizing:border-box; z-index:5; transition:transform .28s cubic-bezier(.2,.7,.3,1), box-shadow .28s ease, background .28s ease;" style-hover="transform:translate(-50%,-50%) scale(1.3); box-shadow:0 0 15px 5px rgba(245,240,232,.55);"></div>
+      </sc-for>
+
+      <sc-if value="{{ showWordmark }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute; top:0; left:0; padding:clamp(20px,2.6vw,36px); z-index:20; pointer-events:none;">
+        <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:300; font-size:clamp(1.7rem,2.6vw,2.5rem); line-height:1; color:#f5f0e8; text-shadow:0 1px 12px rgba(0,0,0,.28); letter-spacing:.01em;">Wild and Wooly World</div>
+        <div style="font-family:'DM Sans',sans-serif; font-weight:500; font-size:.62rem; letter-spacing:.28em; text-transform:uppercase; color:rgba(245,240,232,.6); margin-top:12px; text-shadow:0 1px 8px rgba(0,0,0,.25);">Needle-felted landscapes of the San Mateo coast</div>
+      </div>
+      </sc-if>
+
+      <!-- Hint bubble: only when nothing selected -->
+      <sc-if value="{{ showHint }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute; left:50%; top:clamp(18%,22vh,28%); transform:translateX(-50%); z-index:25; max-width:min(88%,22rem); pointer-events:none;">
+        <div style="background:rgba(245,240,232,.96); color:#1a1a18; padding:clamp(14px,2vw,18px) clamp(18px,2.4vw,26px); border-radius:18px; box-shadow:0 10px 36px rgba(0,0,0,.22), 0 0 0 1px rgba(26,26,24,.06); text-align:center;">
+          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400; font-size:clamp(1.15rem,2.2vw,1.45rem); line-height:1.35; margin:0; color:rgba(26,26,24,.78);">Select a pin to explore the work.</p>
+        </div>
+        <div style="width:14px; height:14px; background:rgba(245,240,232,.96); transform:rotate(45deg); margin:-7px auto 0; box-shadow:2px 2px 0 rgba(26,26,24,.04);"></div>
+      </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- DETAIL PANEL: only visible when a pin is selected -->
+  <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ true }}">
+  <div style="{{ panelStyle }}">
+    <div style="position:relative; padding:clamp(28px,4.2vw,60px); box-sizing:border-box;">
+
+      <div onClick="{{ clearSelection }}" role="button" aria-label="Close" style="position:absolute; top:clamp(20px,2.4vw,32px); right:clamp(20px,2.4vw,32px); width:30px; height:30px; display:flex; align-items:center; justify-content:center; font-family:'DM Sans',sans-serif; font-size:1.1rem; color:rgba(26,26,24,.4); cursor:pointer; line-height:1; transition:color .2s; z-index:2;" style-hover="color:#b54a2a;">&#215;</div>
+
+      <div style="display:flex; flex-direction:column; gap:clamp(20px,2.6vw,30px);">
+
+        <div style="display:flex; flex-direction:column; gap:9px; max-width:90%;">
+          <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:1.6rem; line-height:1.12; color:#1a1a18; margin:0; letter-spacing:.005em;">{{ selected.title }}</h2>
+          <div style="font-family:'DM Sans',sans-serif; font-weight:500; font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:#b54a2a;">{{ selected.location }}</div>
+        </div>
+
+        <img src="{{ selected.imageUrl }}" alt="{{ selected.title }}" style="width:100%; aspect-ratio:4/3; object-fit:cover; display:block; box-shadow:inset 0 0 0 1px rgba(26,26,24,.06);">
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="font-family:'DM Sans',sans-serif; font-weight:400; font-size:.82rem; letter-spacing:.02em; color:rgba(26,26,24,.62);">{{ selected.dims }}</div>
+          <p style="font-family:'DM Sans',sans-serif; font-weight:300; font-style:italic; font-size:1.02rem; line-height:1.5; color:rgba(26,26,24,.82); margin:0; max-width:26rem;">{{ selected.desc }}</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:18px; align-items:flex-start; padding-top:4px; border-top:1px solid rgba(26,26,24,.1);">
+          <sc-if value="{{ selected.hasPrice }}" hint-placeholder-val="{{ false }}">
+            <div style="font-family:'DM Sans',sans-serif; font-weight:400; font-size:.95rem; color:#1a1a18; padding-top:20px; letter-spacing:.01em;">{{ selected.price }}</div>
+          </sc-if>
+          <sc-if value="{{ selected.canInquire }}" hint-placeholder-val="{{ true }}">
+            <a href="{{ inquireHref }}" target="_parent" style="display:inline-block; font-family:'DM Sans',sans-serif; font-weight:500; font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:#f5f0e8; background:#1a1a18; padding:14px 30px; text-decoration:none; border-radius:2px; transition:background .22s ease;" style-hover="background:#b54a2a;">Inquire</a>
+          </sc-if>
+          <a href="{{ galleryHref }}" target="_parent" style="display:inline-flex; align-items:center; gap:8px; font-family:'DM Sans',sans-serif; font-weight:500; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:rgba(26,26,24,.5); text-decoration:none; transition:color .2s;" style-hover="color:#2b5c7a;">View in gallery <span style="font-size:.85rem">&rarr;</span></a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;panelSide&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;left&quot;, &quot;right&quot;], &quot;default&quot;: &quot;right&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Layout&quot; }
+}">
+class Component extends DCLogic {
+  state = {
+    selectedId: null,
+    isMobile: typeof window !== 'undefined' && window.innerWidth < 768,
+  };
+
+  getPieces() {
+    if (!this._pieces) {
+      this._pieces = typeof buildMapPieces === 'function' && typeof WORKS !== 'undefined'
+        ? buildMapPieces(WORKS)
+        : [];
+    }
+    return this._pieces;
+  }
+
+  componentDidMount() {
+    this._onResize = () => {
+      const m = window.innerWidth < 768;
+      if (m !== this.state.isMobile) this.setState({ isMobile: m });
+    };
+    this._key = (e) => { if (e.key === 'Escape') this.clearSelection(); };
+    window.addEventListener('resize', this._onResize);
+    window.addEventListener('keydown', this._key);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._onResize);
+    window.removeEventListener('keydown', this._key);
+  }
+
+  selectPiece(p) {
+    this.setState({ selectedId: p.id });
+  }
+
+  clearSelection() {
+    this.setState({ selectedId: null });
+  }
+
+  renderVals() {
+    const side = this.props.panelSide || 'right';
+    const isMobile = this.state.isMobile;
+    const embedded = this._embedded ?? (new URLSearchParams(location.search).get('embedded') === '1');
+    this._embedded = embedded;
+    const pieces = this.getPieces();
+    const current = pieces.find(p => p.id === this.state.selectedId) || null;
+    const hasSelection = !!current;
+
+    const pins = pieces.map(p => {
+      const active = current && current.id === p.id;
+      const sold = p.status === 'sold';
+      return {
+        ...p,
+        fill: active ? '#f5f0e8' : sold ? '#7a7a72' : '#b54a2a',
+        shadow: active
+          ? '0 0 0 3px #f5f0e8, 0 0 14px 4px rgba(245,240,232,.45)'
+          : '0 1px 3px rgba(0,0,0,.3)',
+        select: () => this.selectPiece(p),
+      };
+    });
+
+    let selected = null;
+    if (current) {
+      selected = {
+        ...current,
+        hasPrice: !!current.price,
+      };
+    }
+
+    const inquireHref = current
+      ? '../index.html?piece=' + encodeURIComponent(current.title) + '#contact'
+      : '#';
+    const galleryHref = '../index.html#work';
+
+    let rootStyle, bodyStyle, mapStyle, panelStyle, frameStyle;
+
+    rootStyle = embedded
+      ? 'display:flex; flex-direction:column; width:100%; height:100%; overflow:hidden; background:#f5f0e8;'
+      : 'display:flex; flex-direction:column; width:100vw; min-height:100vh; height:100vh; overflow:hidden; background:#f5f0e8;';
+
+    bodyStyle = 'position:relative; flex:1; min-height:0; width:100%; overflow:hidden;';
+
+    // Map always fills the available area
+    mapStyle = 'position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#f5f0e8; padding:clamp(12px,2.5vw,36px); box-sizing:border-box;';
+
+    frameStyle = 'position:relative; height:100%; aspect-ratio:500/650; max-width:100%; box-shadow:0 6px 30px rgba(0,0,0,.14);';
+
+    if (isMobile) {
+      panelStyle = 'position:absolute; left:0; right:0; bottom:0; max-height:68vh; overflow-y:auto; background:#f5f0e8; border-top-left-radius:18px; border-top-right-radius:18px; box-shadow:0 -10px 40px rgba(0,0,0,.28); z-index:60; -webkit-overflow-scrolling:touch;';
+    } else if (side === 'left') {
+      panelStyle = 'position:absolute; left:0; top:0; bottom:0; width:min(420px,42vw); overflow-y:auto; background:#f5f0e8; box-shadow:24px 0 60px rgba(26,26,24,.14); z-index:60;';
+    } else {
+      panelStyle = 'position:absolute; right:0; top:0; bottom:0; width:min(420px,42vw); overflow-y:auto; background:#f5f0e8; box-shadow:-24px 0 60px rgba(26,26,24,.14); z-index:60;';
+    }
+
+    return {
+      pins,
+      pinCount: pieces.length,
+      selected,
+      hasSelection,
+      showHint: !hasSelection,
+      showHeader: !embedded,
+      showWordmark: true,
+      inquireHref,
+      galleryHref,
+      clearSelection: () => this.clearSelection(),
+      rootStyle,
+      bodyStyle,
+      mapStyle,
+      panelStyle,
+      frameStyle,
+    };
+  }
+}
+</script>
+</body>
+</html>

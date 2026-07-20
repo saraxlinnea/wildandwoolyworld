@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wild and Wooly World by Birgitta Bower</title>
+  <meta name="description" content="Needle-felted fiber art landscapes of the California coast by Birgitta Bower. Every piece is a real place — El Granada and beyond.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wild and Wooly World">
+  <meta property="og:title" content="Wild and Wooly World by Birgitta Bower">
+  <meta property="og:description" content="Needle-felted fiber art landscapes of the California coast by Birgitta Bower. Every piece is a real place.">
+  <meta property="og:image" content="https://wildandwoolyworld.com/images/bbower-devil-s-slide-curves-18x20_orig.jpeg">
+  <meta property="og:url" content="https://wildandwoolyworld.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wild and Wooly World by Birgitta Bower">
+  <meta name="twitter:description" content="Needle-felted fiber art landscapes of the California coast by Birgitta Bower.">
+  <meta name="twitter:image" content="https://wildandwoolyworld.com/images/bbower-devil-s-slide-curves-18x20_orig.jpeg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-nav.css">
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────────────────────────── */
+    :root {
+      --ink:       #1a1a18;
+      --fog:       #f7f6f3;
+      --parchment: #ede9e0;
+      --ocean:     #2b5c7a;
+      --kelp:      #4a6741;
+      --rust:      #b54a2a;
+      --sand:      #c9b48a;
+      --muted:     #7a7a72;
+      --sold-bg:   #f0ede8;
+
+      --display: 'Cormorant Garamond', Georgia, serif;
+      --body:    'DM Sans', system-ui, sans-serif;
+
+      --max: 1280px;
+      --gap: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    /* ── RESET ───────────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      font-size: clamp(15px, 1.1vw, 17px);
+      color: var(--ink);
+      background: var(--fog);
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV styles live in site-nav.css ─────────────────────────────────────── */
+
+    /* ── HERO ────────────────────────────────────────────────────────────────── */
+    .hero {
+      margin-top: 64px;
+      position: relative;
+      height: calc(100svh - 64px);
+      min-height: 500px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,26,24,0.72) 0%, rgba(26,26,24,0.1) 55%, transparent 100%);
+    }
+    .hero-text {
+      position: relative;
+      padding: var(--gap) calc(var(--gap) * 1.5);
+      max-width: 680px;
+    }
+    .hero-text h1 {
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero-text h1 em {
+      font-style: italic;
+      color: var(--sand);
+    }
+    .hero-text p {
+      color: rgba(255,255,255,0.82);
+      font-size: 1rem;
+      font-weight: 300;
+      max-width: 480px;
+      margin-bottom: 1.75rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.6rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      color: #fff;
+      font-family: var(--body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.2s, border-color 0.2s;
+      background: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: #fff;
+    }
+    .btn-dark {
+      border-color: var(--ocean);
+      color: var(--ocean);
+    }
+    .btn-dark:hover {
+      background: var(--ocean);
+      color: #fff;
+    }
+
+    /* ── HOME: UPCOMING SHOWS ─────────────────────────────────────────────────── */
+    .home-shows-band {
+      background: var(--fog);
+      border-bottom: 1px solid var(--parchment);
+      padding: 1.35rem var(--gap);
+    }
+    .home-shows-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 1.25rem 2rem;
+      align-items: center;
+    }
+    .home-shows-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .home-shows-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .home-shows-list li {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: #3a3a36;
+      line-height: 1.5;
+    }
+    .home-shows-list strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .home-shows-link {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ocean);
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .home-shows-link:hover { opacity: 0.75; }
+
+    /* ── HIGHLIGHT STRIP ─────────────────────────────────────────────────────── */
+    .highlights {
+      background: var(--parchment);
+      padding: calc(var(--gap) * 1.5) var(--gap);
+    }
+    .highlights-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .highlight-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .highlight-card img {
+      width: 100%; aspect-ratio: 4/3;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .highlight-card:hover img { transform: scale(1.04); }
+    .highlight-card-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(26,26,24,0.7));
+      padding: 1.5rem 1rem 0.75rem;
+      color: #fff;
+      font-family: var(--display);
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+
+    /* ── PAGE SECTIONS ───────────────────────────────────────────────────────── */
+    .page-section {
+      display: none;
+      padding-top: calc(var(--gap) * 1.5);
+      padding-bottom: calc(var(--gap) * 2);
+      padding-left: var(--gap);
+      padding-right: var(--gap);
+    }
+    .page-section.active { display: block; }
+    .page-section-inner { max-width: var(--max); margin: 0 auto; }
+
+    .page-title {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+    }
+    .page-subtitle {
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+
+    /* ── WORK TABS ───────────────────────────────────────────────────────────── */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--parchment);
+      padding-bottom: 1rem;
+    }
+    .tab-btn {
+      background: none;
+      border: 1px solid var(--parchment);
+      padding: 0.45rem 1.1rem;
+      font-family: var(--body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      border-radius: 2px;
+    }
+    .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--fog);
+    }
+
+    /* Size filter */
+    .filter-row {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 2rem;
+      align-items: center;
+    }
+    .filter-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 0.5rem;
+    }
+    .filter-btn {
+      background: none;
+      border: 1px solid transparent;
+      padding: 0.3rem 0.85rem;
+      font-family: var(--body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      border-radius: 100px;
+    }
+    .filter-btn:hover { color: var(--ink); border-color: var(--parchment); }
+    .filter-btn.active { background: var(--parchment); color: var(--ink); border-color: var(--parchment); }
+
+    /* ── GALLERY GRID ────────────────────────────────────────────────────────── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .work-card {
+      background: #fff;
+      border: 1px solid var(--parchment);
+      overflow: hidden;
+      transition: box-shadow 0.25s;
+      cursor: pointer;
+    }
+    .work-card:hover { box-shadow: 0 8px 32px rgba(26,26,24,0.1); }
+    .work-card.sold { background: var(--sold-bg); }
+
+    .work-img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .work-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .work-card:hover .work-img-wrap img { transform: scale(1.04); }
+
+    .sold-badge {
+      position: absolute; top: 0.75rem; right: 0.75rem;
+      background: rgba(26,26,24,0.75);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+    }
+    .photos-badge {
+      position: absolute; bottom: 0.75rem; left: 0.75rem;
+      background: rgba(255,255,255,0.92);
+      color: var(--ink);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.55rem;
+      border: 1px solid rgba(26,26,24,0.12);
+    }
+
+    .work-info {
+      padding: 1rem 1.1rem 1.25rem;
+    }
+    .work-title {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-bottom: 0.25rem;
+    }
+    .work-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+    .work-price {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--kelp);
+    }
+    .work-price.inquire { color: var(--muted); font-weight: 300; font-style: italic; }
+    .work-desc {
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Section divider between available and sold */
+    .sold-divider {
+      margin: 2.5rem 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .sold-divider::before, .sold-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--parchment);
+    }
+
+    /* ── LIGHTBOX ────────────────────────────────────────────────────────────── */
+    .lightbox {
+      display: none;
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(26,26,24,0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      display: flex;
+      gap: 2.5rem;
+      max-width: 1100px;
+      width: 100%;
+      max-height: 90vh;
+      align-items: center;
+    }
+    .lightbox-img-wrap {
+      flex: 1 1 60%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+    .lightbox-img-col {
+      flex: 1 1 60%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .lightbox-photo-count {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.06em;
+    }
+    .lightbox-hint {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      font-style: italic;
+      text-align: center;
+    }
+    .lightbox-thumbs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 100%;
+      padding: 0 0.25rem;
+    }
+    .lightbox-thumb {
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border: 2px solid transparent;
+      background: none;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .lightbox-thumb:hover { opacity: 0.85; }
+    .lightbox-thumb.active {
+      opacity: 1;
+      border-color: var(--sand);
+    }
+    .lightbox-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(26,26,24,0.55);
+      border: none;
+      color: rgba(255,255,255,0.85);
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .lightbox-nav:hover { background: rgba(26,26,24,0.85); color: #fff; }
+    .lightbox-nav.prev { left: 0.5rem; }
+    .lightbox-nav.next { right: 0.5rem; }
+    .lightbox-dots {
+      position: absolute;
+      bottom: 0.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.4rem;
+    }
+    .lightbox-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .lightbox-dot.active { background: var(--sand); }
+    .lightbox-info {
+      flex: 0 0 260px;
+      color: #fff;
+    }
+    .lightbox-title {
+      font-family: var(--display);
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin-bottom: 0.75rem;
+    }
+    .lightbox-meta { font-size: 0.85rem; color: rgba(255,255,255,0.65); margin-bottom: 1.5rem; line-height: 1.8; }
+    .lightbox-price { font-size: 1.1rem; font-weight: 500; color: var(--sand); margin-bottom: 1.5rem; }
+    .lightbox-desc { font-size: 0.9rem; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 2rem; }
+    .lightbox-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: none; border: none;
+      color: rgba(255,255,255,0.6); font-size: 1.8rem;
+      cursor: pointer; line-height: 1;
+      transition: color 0.2s;
+    }
+    .lightbox-close:hover { color: #fff; }
+
+    /* ── ABOUT ───────────────────────────────────────────────────────────────── */
+    .about-bio-flow {
+      max-width: 920px;
+    }
+    .about-bio-flow::after {
+      content: '';
+      display: table;
+      clear: both;
+    }
+    .about-photo {
+      float: left;
+      width: min(46%, 380px);
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center top;
+      margin: 0 2rem 1.25rem 0;
+    }
+    .about-text h2 {
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    .about-text p {
+      color: #3a3a36;
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+    .about-text p strong { font-weight: 500; color: var(--ink); }
+
+    .press-block {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--parchment);
+      clear: both;
+    }
+    .press-block h3 {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 0.65rem;
+    }
+    .press-item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--parchment);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .press-item:last-child { border-bottom: none; }
+    .press-item a { color: var(--ocean); transition: opacity 0.2s; }
+    .press-item a:hover { opacity: 0.7; }
+
+    #about-bio.about-chapter {
+      margin-bottom: calc(var(--gap) * 1.25);
+    }
+
+    /* ── SHOWS ───────────────────────────────────────────────────────────────── */
+    .shows-col h2 {
+      font-family: var(--display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      color: var(--muted);
+    }
+    .shows-col h2 span { color: var(--ink); }
+    .show-item {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 0.5rem 1.25rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--parchment);
+      font-size: 0.9rem;
+    }
+    .show-year {
+      font-family: var(--display);
+      font-size: 1rem;
+      color: var(--muted);
+      padding-top: 0.1rem;
+    }
+    .show-name { font-weight: 400; }
+    .show-venue { color: var(--muted); font-weight: 300; margin-top: 0.15rem; }
+    .show-award {
+      grid-column: 2;
+      font-size: 0.78rem;
+      color: var(--rust);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-top: 0.1rem;
+      line-height: 1.7;
+    }
+    .show-piece-chip {
+      display: inline;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--ocean);
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(45, 90, 110, 0.35);
+      text-underline-offset: 2px;
+    }
+    .show-piece-chip:hover { color: var(--ink); }
+    .show-piece-preview {
+      display: none;
+      position: fixed;
+      z-index: 300;
+      width: 140px;
+      pointer-events: none;
+      background: #fff;
+      border: 1px solid var(--parchment);
+      box-shadow: 0 8px 28px rgba(26,26,24,0.18);
+      padding: 4px;
+    }
+    .show-piece-preview.visible { display: block; }
+    .show-piece-preview img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+    }
+    .show-piece-preview span {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--muted);
+      padding: 0.35rem 0.25rem 0.15rem;
+      line-height: 1.3;
+    }
+
+    /* ── BLOG ─────────────────────────────────────────────────────────────────── */
+    .blog-list { max-width: 780px; }
+    .blog-post {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--parchment);
+    }
+    .blog-post:first-child { padding-top: 0; }
+    .blog-post-date {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+    .blog-post-title {
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+    }
+    .blog-post-body p {
+      color: #3a3a36;
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+    .blog-post-img {
+      width: 100%;
+      max-width: 100%;
+      margin: 0.5rem 0 1.25rem;
+      display: block;
+    }
+    .blog-post-caption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: -0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .blog-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin: 0 0 1.25rem;
+    }
+    @media (max-width: 600px) {
+      .blog-gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+    .blog-gallery img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+    }
+    .blog-layout-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 2.5rem;
+      align-items: start;
+      margin-bottom: 0.5rem;
+    }
+    .blog-layout-split .blog-post-img {
+      margin: 0;
+      max-height: 520px;
+      object-fit: contain;
+      background: var(--fog);
+    }
+    .blog-layout-hero .blog-post-hero-img {
+      width: 100%;
+      display: block;
+      margin: 0 0 0.35rem;
+    }
+    .blog-quote-list {
+      list-style: none;
+      margin: 0 0 1.25rem;
+      padding: 0;
+    }
+    .blog-quote-list li {
+      position: relative;
+      padding: 0.65rem 0 0.65rem 1.15rem;
+      color: #3a3a36;
+      font-weight: 300;
+      line-height: 1.75;
+      border-left: 2px solid var(--parchment);
+      margin-bottom: 0.5rem;
+      font-style: italic;
+    }
+    @media (max-width: 768px) {
+      .blog-layout-split { grid-template-columns: 1fr; }
+    }
+    .blog-index-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--parchment);
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.2s;
+    }
+    .blog-index-item.no-thumb { grid-template-columns: 1fr; }
+    .blog-index-item:first-child { padding-top: 0; }
+    .blog-index-item:hover { opacity: 0.75; }
+    .blog-index-thumb {
+      width: 150px;
+      height: 112px;
+      object-fit: cover;
+      display: block;
+      background: var(--parchment);
+    }
+    .blog-index-item .blog-post-date { margin-bottom: 0.35rem; }
+    .blog-index-item .blog-post-title {
+      margin-bottom: 0.5rem;
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+    }
+    .blog-index-excerpt {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .blog-back {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ocean);
+      text-decoration: none;
+      margin-bottom: 1.5rem;
+    }
+    .blog-back:hover { opacity: 0.7; }
+
+    /* ── ABOUT PAGE ─────────────────────────────────────────────────────────── */
+    .about-subnav {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+      padding: 0.75rem 0 1rem;
+      border-bottom: 1px solid var(--parchment);
+      position: sticky;
+      top: 64px;
+      z-index: 10;
+      background: rgba(247, 246, 243, 0.95);
+      backdrop-filter: blur(6px);
+    }
+    .about-subnav a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .about-subnav a:hover { color: var(--ocean); }
+    .about-chapter {
+      margin-bottom: calc(var(--gap) * 2.5);
+      scroll-margin-top: 120px;
+    }
+    .about-chapter + .about-chapter {
+      padding-top: calc(var(--gap) * 1.1);
+      border-top: 1px solid var(--parchment);
+    }
+    .about-chapter-title {
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 2.5vw, 2rem);
+      font-weight: 300;
+      margin-bottom: 0.35rem;
+      line-height: 1.2;
+    }
+    .about-chapter-lead {
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+      max-width: 560px;
+    }
+    .process-steps { max-width: 820px; }
+    .process-step {
+      display: grid;
+      grid-template-columns: min(220px, 34%) 1fr;
+      gap: 1.5rem 2rem;
+      margin-bottom: 2.5rem;
+      align-items: start;
+    }
+    .process-step:nth-child(even) {
+      grid-template-columns: 1fr min(220px, 34%);
+    }
+    .process-step:nth-child(even) .process-step-img { order: 2; }
+    .process-step:nth-child(even) .process-step-body { order: 1; }
+    .process-step-img img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border: 1px solid var(--parchment);
+    }
+    .process-step-img {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .process-step-body h4 {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      font-weight: 400;
+      margin-bottom: 0.65rem;
+    }
+    .process-step-body p {
+      color: #3a3a36;
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 0.65rem;
+      font-size: 0.95rem;
+    }
+    .process-more {
+      max-width: 820px;
+      margin: 0 0 1.25rem;
+      border: 1px solid var(--parchment);
+      background: rgba(255, 255, 255, 0.45);
+    }
+    .process-more summary {
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ocean);
+      list-style: none;
+    }
+    .process-more summary::-webkit-details-marker { display: none; }
+    .process-more-body {
+      padding: 0 1rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: #3a3a36;
+    }
+    .process-more-body p { margin-bottom: 0.75rem; }
+    .process-more-body ul { padding-left: 1.25rem; margin-bottom: 0.75rem; }
+    .process-full-link {
+      display: inline-block;
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ocean);
+    }
+    .process-full-link:hover { opacity: 0.75; }
+    .about-notes-list { max-width: 780px; }
+
+    /* ── PLACES MAP (embedded iframe) ───────────────────────────────────────── */
+    #section-places {
+      display: none;
+      padding: 0;
+      min-height: calc(100svh - 64px);
+      background: #f5f0e8;
+    }
+    #section-places.active {
+      display: block;
+    }
+    #places-map-frame {
+      width: 100%;
+      height: calc(100svh - 64px);
+      min-height: 480px;
+      border: none;
+      display: block;
+      background: #f5f0e8;
+    }
+
+    /* ── CONTACT ─────────────────────────────────────────────────────────────── */
+    .contact-wrap {
+      max-width: 540px;
+    }
+    .contact-wrap h2 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+    .contact-wrap p {
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-form label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-family: var(--body);
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--parchment);
+      border-radius: 2px;
+      transition: border-color 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--ocean);
+    }
+    .contact-form textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .contact-submit {
+      align-self: flex-start;
+      margin-top: 0.5rem;
+      padding: 0.65rem 1.6rem;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      color: var(--fog);
+      font-family: var(--body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .contact-submit:hover {
+      background: var(--ocean);
+      border-color: var(--ocean);
+    }
+    .contact-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .contact-status {
+      font-size: 0.9rem;
+      font-weight: 300;
+      margin-top: 0.5rem;
+    }
+    .contact-status.success { color: var(--kelp); }
+    .contact-status.error { color: var(--rust); }
+    .contact-note {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.45);
+      padding: 2.5rem var(--gap) 2rem;
+      font-size: 0.85rem;
+      font-weight: 300;
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .footer-brand span {
+      font-family: var(--display);
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .footer-brand p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+    }
+    .footer-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .footer-nav a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: rgba(255,255,255,0.85); }
+    .footer-social-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 0.65rem;
+    }
+    .footer-social {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .footer-social a {
+      font-size: 0.85rem;
+      color: var(--sand);
+      transition: opacity 0.2s;
+    }
+    .footer-social a:hover { opacity: 0.8; }
+    .footer-copy {
+      max-width: var(--max);
+      margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.75rem;
+      text-align: center;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .home-shows-inner {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+      .about-photo {
+        float: none;
+        width: 100%;
+        max-width: 420px;
+        margin: 0 0 1.5rem;
+        aspect-ratio: 3/4;
+      }
+      .lightbox-inner { flex-direction: column; overflow-y: auto; }
+      .lightbox-img-col { flex: none; width: 100%; }
+      .lightbox-info { flex: none; }
+      .lightbox-thumb { width: 48px; height: 48px; }
+      .process-step,
+      .process-step:nth-child(even) { grid-template-columns: 1fr; }
+      .process-step:nth-child(even) .process-step-img,
+      .process-step:nth-child(even) .process-step-body { order: unset; }
+    }
+
+    /* Utility */
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="showSection('home')">
+      Wild <span>&</span> Wooly World
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-menu">
+      <li><a href="#" onclick="showSection('work')" id="nav-work">Work</a></li>
+      <li><a href="journey.html">Art Journey</a></li>
+      <li><a href="#" onclick="showSection('places')" id="nav-places">Places</a></li>
+      <li><a href="#" onclick="showSection('about')" id="nav-about">About</a></li>
+      <li><a href="#" onclick="showSection('shows')" id="nav-shows">Shows</a></li>
+      <li><a href="#" onclick="showSection('contact')" id="nav-contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HOME ─────────────────────────────────────────────────────────────────── -->
+<section id="section-home" class="page-section active" style="padding:0;">
+  <div class="hero">
+    <img class="hero-img"
+      src="images/bbower-devil-s-slide-curves-18x20_orig.jpeg"
+      alt="Devil's Slide Curves, needle-felted wool by Birgitta Bower">
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+      <h1>Landscapes <em>in wool</em></h1>
+      <p>Needle-felted fiber art from the California coast. Every piece is a real place.</p>
+      <a href="#" class="btn" onclick="showSection('work')">View the Work</a>
+    </div>
+  </div>
+
+  <div class="home-shows-band">
+    <div class="home-shows-inner">
+      <div class="home-shows-label">Upcoming shows</div>
+      <ul class="home-shows-list">
+        <li><strong>Coastal Arts League, All Media Show</strong> — Half Moon Bay. May 28 to June 29, 2026. Opening reception Saturday, May 30. Looking for Gold, San Pedro Valley, Point Bonita.</li>
+        <li><strong>M Stark Gallery, Solo Show</strong> — Half Moon Bay. November 7 to December 20, 2026. Opening reception November 8, 1–4 pm.</li>
+      </ul>
+      <a href="#" class="home-shows-link" onclick="showSection('shows'); return false;">All shows</a>
+    </div>
+  </div>
+
+  <!-- highlight strip -->
+  <div class="highlights">
+    <div class="highlights-inner">
+      <div class="section-label">Selected Works</div>
+      <div class="highlight-grid" id="highlight-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WORK ──────────────────────────────────────────────────────────────────── -->
+<section id="section-work" class="page-section">
+  <div class="page-section-inner">
+    <h1 class="page-title">Work</h1>
+    <p class="page-subtitle">Needle-felted wool on linen. Each piece is a specific place on the San Mateo coast, its forests and farms.</p>
+
+    <!-- Section tabs -->
+    <div class="tab-row" id="section-tabs">
+      <button class="tab-btn active" data-section="coastside">Coastside</button>
+      <button class="tab-btn" data-section="landscape">Landscape</button>
+      <button class="tab-btn" data-section="forest">Forest</button>
+      <button class="tab-btn" data-section="birds">Birds</button>
+      <button class="tab-btn" data-section="neighborhood">Neighborhood</button>
+    </div>
+
+    <!-- Size filter -->
+    <div class="filter-row">
+      <span class="filter-label">Size</span>
+      <button class="filter-btn active" data-size="all">All</button>
+      <button class="filter-btn" data-size="small">Small (&lt;20")</button>
+      <button class="filter-btn" data-size="medium">Medium (20–35")</button>
+      <button class="filter-btn" data-size="large">Large (35"+)</button>
+    </div>
+
+    <!-- Gallery -->
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- ── PLACES ────────────────────────────────────────────────────────────────── -->
+<section id="section-places" class="page-section">
+  <iframe
+    id="places-map-frame"
+    src="map/Places.dc.html?embedded=1"
+    title="Places map — Wild and Wooly World"
+    loading="lazy"></iframe>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────────────────────────────────── -->
+<section id="section-about" class="page-section">
+  <div class="page-section-inner">
+    <h1 class="page-title">About</h1>
+    <nav class="about-subnav" aria-label="About sections">
+      <a href="#about-bio" onclick="showAboutAnchor('about-bio'); return false;">Bio</a>
+      <a href="#about-process" onclick="showAboutAnchor('about-process'); return false;">Process</a>
+      <a href="#about-notes" onclick="showAboutAnchor('about-notes'); return false;">Studio notes</a>
+    </nav>
+
+    <div id="about-bio" class="about-chapter">
+      <div class="about-bio-flow">
+        <img class="about-photo"
+          src="images/img-3574_orig.jpeg"
+          alt="Birgitta Bower">
+        <div class="about-text">
+          <h2>Birgitta Bower<br><em style="font-style:italic; font-weight:300; font-size:0.7em; color:var(--muted);">El Granada, California</em></h2>
+
+          <p>There is something wonderful about wool fiber. It is soft, light, and warm. It has natural colors, and then you can dye it into whatever you need. Then there is the felting needle, which interlocks the fibers and creates form and shape. You paint and sculpt at the same time. It feels alive.</p>
+
+          <p>I discovered needle felting in 2010, making figures and animals for the Swedish Christmas Fair at St. Mary's Cathedral in San Francisco. After we moved to El Granada on the Coastside, I shifted to wall hangings. Wool and fiber on linen, with stitching, beads, and sometimes shells or small objects from the places I have been.</p>
+
+          <p>I love to hike with my dog and family, photograph what I see, and then make a piece from it. It is satisfying, when I finish something, to think about the big dirty mass of fleece it came from. The washing, cleaning, dyeing, felting, stitching. How that whole long process becomes something to put on a wall.</p>
+
+          <p>My wool comes mainly from Romney sheep that kept the weeds out of a vineyard in Occidental, Sonoma. I also use alpaca from Alpacas by the Sea in Montara, silk, art yarns, and whatever else I have gathered over the years.</p>
+
+          <p style="font-size:0.85rem; color:var(--muted); font-style:italic;">Originally from Sweden. Living and working on the San Mateo coast since 2012.</p>
+        </div>
+        <div class="press-block">
+          <h3>Press</h3>
+          <div class="press-item">
+            <span>2024</span>
+            <a href="https://www.hmbreview.com/coastside_magazine_stories/a-fluid-approach-to-wool/article_259f1396-16da-11ef-9660-e7d2a774fb5e.html" target="_blank">Half Moon Bay Review Magazine, June 2024</a>
+          </div>
+          <div class="press-item">
+            <span>2024</span>
+            <a href="https://www.journalgraphicsdigitalpublications.com/36Media/2024/PunchMagazineSeptember2024/88/" target="_blank">Punch Magazine, September 2024</a>
+          </div>
+          <div class="press-item">
+            <span>2024</span>
+            <a href="https://static1.squarespace.com/static/6371670c7ac48726400f7815/t/6641297989842c561916c8fc/1715546489301/Needle-Felted+Landscapes+by+Birgitta+Bower+Are+Coastside+Gold%2C+by+Peter+Tokofsky+PhD.pdf" target="_blank">Essay by Peter Tokofsky, PhD: "Needle-Felted Landscapes by Birgitta Bower Are Coastside Gold"</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="about-process" class="about-chapter">
+      <h2 class="about-chapter-title">The process</h2>
+      <p class="about-chapter-lead">From sheep to useable wool, it takes a bit of work, starting off with 'scouring' (process of cleaning the wool).</p>
+
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="process-step-img">
+            <img src="images/process-5774554.jpg" alt="Raw wool fleece" loading="lazy">
+            <img src="images/process-8258197.jpg" alt="Washing wool" loading="lazy">
+          </div>
+          <div class="process-step-body">
+            <h4>1. Scouring &amp; washing</h4>
+            <p>A cut sheep's wool spreads out like it could cover a minor SUV. Around the edges, the skirt, you will find a lot of undesirables... plainly speeking, sheep poop, so you start of by getting rid of these parts.</p>
+            <p>On the sheep, the dust and soil works its way down the fur. It needs a bath, or rather a couple! The wool soaks in hot water and Woolite for an hour or so. You will wash away the lanolin, the waterproofing excretion, that is actually a kind of wax and not fat. Lanolin is used in cosmetics.</p>
+            <p>To save our plumbing I started doing this in a wheelbarrow outside instead. I had a hose going outside from the kitchen faucet. Eventually runined the faucet with all my srcrewing on and off of the hose.</p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-step-img">
+            <img src="images/process-8507418.jpg" alt="Dyed wool" loading="lazy">
+          </div>
+          <div class="process-step-body">
+            <h4>2. Dyeing</h4>
+            <p>Repeat several times until the water is clear. Next is drying, and then you use your wool and dye it for the colors you need.</p>
+            <p>You need pigment and acid = vinegar. You keep the water just below cooking, you add pigment and vinegar and have it on the stove for half an hour or so.</p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-step-img">
+            <img src="images/process-1433860.jpg" alt="Cleaning and combing wool" loading="lazy">
+          </div>
+          <div class="process-step-body">
+            <h4>3. Cleaning the wool</h4>
+            <p>Next you still need to clean the wool. My wool has plenty of burrs and pieces of the great outdoors. You can use some fashion of 'wool comb', or whatever sturdy comb with long steel teeth. Some stuff will fall out as you brush. A lot has to be handpicked. This can be quite tedious work...</p>
+            <p>There are special wool combs to buy ($ 120), but it works with hair combs taped together ($ 2-3). I usually use two taped together.</p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-step-img">
+            <img src="images/process-7174749.jpg" alt="Felting needles" loading="lazy">
+          </div>
+          <div class="process-step-body">
+            <h4>4. Needle felting</h4>
+            <p>All you need: a needle, foam, wool, and maybe a needle holder. The needle is very sharp and if you are not careful you will stab your fingers. (Actually, you will stab yourself, it pretty much comes with the territory...). Store it safely. Keep bandaids handy.</p>
+            <p>The technique is simple, you just keep poking and punching, jab and stab, but you have to cover every millimeter, from different directions, to make it really firm. Needles come in different gauges. The all-around is the 38 gauge triangular point.</p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-step-img">
+            <img src="images/process-fullsizeoutput-14a.jpeg" alt="Wall hanging on linen" loading="lazy">
+          </div>
+          <div class="process-step-body">
+            <h4>5. Wall hangings &amp; how they hang</h4>
+            <p>You can felt on top of various material: wet felted wool, 'prefelt', or linen. Underneath this you need foam, and it will get deformed and destroyed in the process. I now use foam made for outdoor cushions that has bigger 'cells' and takes longer before it has to be renewed.</p>
+            <p>When you needle felt you will get a reverse fluffy image on the back. I use upper and lower pieces of flat wood or dowels in sleeves on the back to keep the edge straight. Besides sheep wool, I use alpaca, silk, yarns, beads, and shells.</p>
+            <p>Some of my wallhangings are needle felting on top of a wool base, so I will sew on a sleeve on the top and bottom to insert a wood piece at the bottom and a walnut dowel at the top to sit on hooks. Smaller pieces have dowels and string.</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="process-more">
+        <summary>Wool science &amp; breeds</summary>
+        <div class="process-more-body">
+          <p>As regards the different burrs you encounter, I am very impressed by the foxtails. (Our cat has had some very obnoxious, painful and costly experiences with these). The foxtail has 'botanical ratchets' that allows it to move by 'anisotropic friction'.</p>
+          <p>The main idea of felting depends on the scaly structure of wool (as with humanhair and all hair that grows). The scales allow you to have the fibers grab hold of each other tighter and tighter the more they get felted, wether by agitation/friction or with a felting needle with notches that grabs the scales.</p>
+          <p>The original sheep would shed their fur yearly. Todays sheep have evolved through breeding and have more of the wool part, and need to be sheared or they would 'drown' in their wool.</p>
+          <p>Different wool is characterized by thickness (microns), crimp, staple length, and lustre. For example:</p>
+          <ul>
+            <li>Churro = coarse and long wool, used by Navajo in rugs and blankets</li>
+            <li>Romney = main breed in New Zealand, medium thickness and average length</li>
+            <li>Merino = the finest wool, 15-25 microns. Naturally white, soft, non itchy</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="process-more">
+        <summary>Needle reference (from paradisefiber.net)</summary>
+        <div class="process-more-body">
+          <p><strong>A. Needle gauge.</strong> The 32 gauge is for coarse fiber such as Karakul. The 36 gauge needles are used for medium fleece such as Romney or Cotswold. There are also 40 and even finer gauge needles. The higher the number with wire, the finer the diameter. I use the 38 for merino fibers. The coarser needles are good for preliminary work; the finer needles are better for detail work.</p>
+          <p><strong>B. Blade style.</strong> The most common is the triangular blade, shaped like a leather needle, with three sharp edges. The star blade has four edges and is good for helping to attach fine fiber to cloth.</p>
+          <p><strong>C. Notch placement.</strong> On some needles the notches are placed about 1/8 inch from the point and on others about 3/8 inch away. If the notches are closer to the point, you won't have to push down with as much effort.</p>
+        </div>
+      </details>
+
+      <details class="process-more">
+        <summary>About my wool</summary>
+        <div class="process-more-body">
+          <p>My wool comes from Romney sheep in a vineyard in Sonoma. It was 'raw' fleece that I have washed, dyed (with acid dye that you cook on the stove) and combed by hand. To get the wool whiter I had to soak it in hydrogen peroxide. It takes a lot of time, but the process makes you "bond' with your wool.</p>
+          <p>When you buy wool commercially it will come in 'rovings'. It is nicely combed wool, very smooth and even. There is superfine wool, like Merino, which is actually a bit too fine for felting. I bought some 'Corridale' when I started out.</p>
+          <p>There are wool combs (seems to cost around $ 120 on the web), I made some from steel combs from a beauty supply store, taping two together for $ 5. An Australian wool book recommended dog grooming combs.</p>
+        </div>
+      </details>
+
+      <a class="process-full-link" href="process.html">Read the full process essay &rarr;</a>
+    </div>
+
+    <div id="about-notes" class="about-chapter">
+      <h2 class="about-chapter-title">Studio notes</h2>
+      <p class="about-chapter-lead">Notes on wool, dye, and fiber festivals.</p>
+      <div class="about-notes-list" id="about-notes-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BLOG ──────────────────────────────────────────────────────────────────── -->
+<section id="section-blog" class="page-section">
+  <div class="page-section-inner">
+    <h1 class="page-title">Studio notes</h1>
+    <div class="blog-list" id="blog-list"></div>
+  </div>
+</section>
+
+<!-- ── SHOWS ─────────────────────────────────────────────────────────────────── -->
+<section id="section-shows" class="page-section">
+  <div class="page-section-inner" style="max-width:720px;">
+    <h1 class="page-title">Shows & Awards</h1>
+    <p class="page-subtitle">Juried exhibitions, solo shows, and awards from 2017 to present.</p>
+
+    <div class="shows-col">
+
+      <div class="show-item">
+        <div class="show-year">2026</div>
+        <div>
+          <div class="show-name">M Stark Gallery, Solo Show</div>
+          <div class="show-venue">Half Moon Bay, CA. November 7 to December 20. Opening reception November 8, 1–4 pm.</div>
+          <div class="show-award">New and old pieces</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2026</div>
+        <div>
+          <div class="show-name">Coastal Arts League, "All Media Show"</div>
+          <div class="show-venue">Half Moon Bay, CA. May 28 to June 29. Opening reception Saturday, May 30.</div>
+          <div class="show-award">Looking for Gold, San Pedro Valley, Point Bonita</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2025</div>
+        <div>
+          <div class="show-name">Coastal Arts League, "Artist's Choice"</div>
+          <div class="show-venue">Half Moon Bay, CA. June 26 to July 21.</div>
+          <div class="show-award">Devil's Slide Curves (sold), Wavecrest, Evening Glow</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2025</div>
+        <div>
+          <div class="show-name">Coastal Arts League, "Imagine This! All Media Show"</div>
+          <div class="show-venue">Half Moon Bay, CA. May 22 to June 23.</div>
+          <div class="show-award">Time Suspended, Pescadero Coast, Mile Rock Beach</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2024</div>
+        <div>
+          <div class="show-name">Coastal Arts League, Membership Show</div>
+          <div class="show-venue">Half Moon Bay, CA. Dec 7 to Dec 30.</div>
+          <div class="show-award">Herons at Mavericks</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2024</div>
+        <div>
+          <div class="show-name">M Stark Gallery, Solo Show</div>
+          <div class="show-venue">Half Moon Bay, CA. June 1 to July 14.</div>
+          <div class="show-award">12 pieces. <a href="https://www.mstarkgallery.com/bower" target="_blank" style="color:var(--ocean);">mstarkgallery.com/bower</a></div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2024</div>
+        <div>
+          <div class="show-name">Coastal Arts League, "Anything Goes"</div>
+          <div class="show-venue">Half Moon Bay, CA. May 9 to June 30.</div>
+          <div class="show-award">Blue Skies, Montara Mountain</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2023</div>
+        <div>
+          <div class="show-name">Coastal Arts League, Member Show</div>
+          <div class="show-venue">Half Moon Bay, CA. November to January 2024.</div>
+          <div class="show-award">Cathedral Trees at Mt Madonna</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2023</div>
+        <div>
+          <div class="show-name">Falkirk Cultural Center, "Mixing it Up with Mixed Media"</div>
+          <div class="show-venue">San Rafael, CA. August 11 to September 15.</div>
+          <div class="show-award">Falling Water</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2023</div>
+        <div>
+          <div class="show-name">Coastal Arts League, "Textures and Contrasts"</div>
+          <div class="show-venue">Half Moon Bay, CA. June 15 to July 24.</div>
+          <div class="show-award">Mt Tam from Loma Alta (Excellence mention), City by the Bay</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2022</div>
+        <div>
+          <div class="show-name">Coastal Arts League, Member Show</div>
+          <div class="show-venue">Half Moon Bay, CA. November.</div>
+          <div class="show-award">Falling Water</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2022</div>
+        <div>
+          <div class="show-name">Coastal Arts League, All Media Show</div>
+          <div class="show-venue">Half Moon Bay, CA. June to July.</div>
+          <div class="show-award">Fort Funston (3rd prize)</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2022</div>
+        <div>
+          <div class="show-name">Coastal Arts League, "Life on Earth"</div>
+          <div class="show-venue">Half Moon Bay, CA. May 17 to June 15.</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2022</div>
+        <div>
+          <div class="show-name">San Mateo County Women's Art Show, "Women's View"</div>
+          <div class="show-venue">Redwood City, CA. March 1 to April 29.</div>
+          <div class="show-award">Oxalis Season on the Medians (Honorable Mention)</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2021</div>
+        <div>
+          <div class="show-name">Coastal Arts League, Membership Show</div>
+          <div class="show-venue">Half Moon Bay, CA. November to December.</div>
+          <div class="show-award">Memorial County Park and Pescadero Creek (Honorable Mention)</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2021</div>
+        <div>
+          <div class="show-name">Coastal Arts League, All Media Show</div>
+          <div class="show-venue">Half Moon Bay, CA. June 24 to July 18.</div>
+          <div class="show-award">Mori Point Looking North, Mori Point Looking South (Honorable Mention)</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2020</div>
+        <div>
+          <div class="show-name">Coastal Arts League, "Uncharted Territory"</div>
+          <div class="show-venue">Half Moon Bay, CA. July 15 to September 1. Virtual.</div>
+          <div class="show-award">Sail Rock at Mavericks (1st prize)</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2020</div>
+        <div>
+          <div class="show-name">Falkirk Cultural Center, Spring Show, "California Pride"</div>
+          <div class="show-venue">San Rafael, CA. Online.</div>
+          <div class="show-award">Devil's Slide</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2019</div>
+        <div>
+          <div class="show-name">Marin Society of Artists, "Fresh Art"</div>
+          <div class="show-venue">San Rafael, CA. November 8 to 31.</div>
+          <div class="show-award">Flower Power at Ross Cove</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2019</div>
+        <div>
+          <div class="show-name">Coastal Arts League, "Personal Journeys"</div>
+          <div class="show-venue">Half Moon Bay, CA. July 20 to August 11.</div>
+          <div class="show-award">Golden Hour on Haleakala (2nd prize, sculpture)</div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <div class="show-year">2018</div>
+        <div>
+          <div class="show-name">Coastal Arts League, "Fond Memories"</div>
+          <div class="show-venue">Half Moon Bay, CA. June 21 to July 22.</div>
+          <div class="show-award">Morning Fog (1st prize)</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ────────────────────────────────────────────────────────────────── -->
+<section id="section-contact" class="page-section">
+  <div class="page-section-inner">
+    <div class="contact-wrap">
+      <h2>Get in touch</h2>
+      <p>For availability, commissions, and exhibition inquiries.</p>
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/mzdldyjr" method="POST">
+        <div>
+          <label for="contact-name">Name</label>
+          <input type="text" id="contact-name" name="name" required autocomplete="name">
+        </div>
+        <div>
+          <label for="contact-email">Email</label>
+          <input type="email" id="contact-email" name="email" required autocomplete="email">
+        </div>
+        <div>
+          <label for="contact-piece">Piece <span style="text-transform:none;letter-spacing:0;font-weight:300;">(optional)</span></label>
+          <input type="text" id="contact-piece" name="piece" placeholder="Title of the work you're asking about">
+        </div>
+        <div>
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" required placeholder="Your message"></textarea>
+        </div>
+        <button type="submit" class="contact-submit" id="contact-submit">Send message</button>
+        <p class="contact-status hidden" id="contact-status" role="status"></p>
+      </form>
+      <p class="contact-note">Response time is typically within a few days.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span>Wild and Wooly World</span>
+      <p>Birgitta Bower<br>El Granada, California</p>
+    </div>
+    <ul class="footer-nav">
+      <li><a href="#" onclick="showSection('work'); return false;">Work</a></li>
+      <li><a href="journey.html">Art Journey</a></li>
+      <li><a href="#" onclick="showSection('about'); return false;">About</a></li>
+      <li><a href="#" onclick="showSection('shows'); return false;">Shows</a></li>
+      <li><a href="#" onclick="showSection('contact'); return false;">Contact</a></li>
+    </ul>
+    <div>
+      <div class="footer-social-label">Follow</div>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/wildandwoolyworld/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/wild.and.wooly.world.birgitta.bower" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.pinterest.com/birbow/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+      </div>
+    </div>
+  </div>
+  <p class="footer-copy">&copy; Birgitta Bower</p>
+</footer>
+
+<!-- ── LIGHTBOX ───────────────────────────────────────────────────────────────── -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <div class="lightbox-inner">
+    <div class="lightbox-img-col">
+      <div class="lightbox-img-wrap">
+        <button type="button" class="lightbox-nav prev hidden" id="lb-prev" aria-label="Previous image">&lsaquo;</button>
+        <img class="lightbox-img" id="lb-img" src="" alt="">
+        <button type="button" class="lightbox-nav next hidden" id="lb-next" aria-label="Next image">&rsaquo;</button>
+        <div class="lightbox-dots hidden" id="lb-dots"></div>
+      </div>
+      <div class="lightbox-photo-count hidden" id="lb-photo-count"></div>
+      <div class="lightbox-hint hidden" id="lb-hint">Swipe or tap thumbnails for more views.</div>
+      <div class="lightbox-thumbs hidden" id="lb-thumbs"></div>
+    </div>
+    <div class="lightbox-info">
+      <div class="lightbox-title" id="lb-title"></div>
+      <div class="lightbox-meta" id="lb-meta"></div>
+      <div class="lightbox-price" id="lb-price"></div>
+      <div class="lightbox-desc" id="lb-desc"></div>
+      <button type="button" class="btn" id="lb-inquire" style="font-size:0.78rem; cursor:pointer;">Inquire About This Piece</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCRIPTS ────────────────────────────────────────────────────────────────── -->
+<script src="works.js"></script>
+<script src="blog.js"></script>
+<script>
+  // Replace with your Formspree form ID from https://formspree.io
+  const FORMSPREE_FORM_ID = 'mzdldyjr';
+
+  const SITE_META = {
+    title: 'Wild and Wooly World by Birgitta Bower',
+    description: 'Needle-felted fiber art landscapes of the California coast by Birgitta Bower. Every piece is a real place — El Granada and beyond.',
+    image: 'https://wildandwoolyworld.com/images/bbower-devil-s-slide-curves-18x20_orig.jpeg',
+    baseUrl: 'https://wildandwoolyworld.com'
+  };
+
+  function setPageMeta(opts) {
+    opts = opts || {};
+    const title = opts.title || SITE_META.title;
+    const description = opts.description || SITE_META.description;
+    const image = opts.image || SITE_META.image;
+    const path = opts.path != null ? opts.path : (location.pathname.replace(/^\//, '') + location.hash);
+    const url = SITE_META.baseUrl + '/' + path.replace(/^\//, '');
+
+    document.title = title;
+    document.querySelector('meta[name="description"]').content = description;
+    document.querySelector('meta[property="og:title"]').content = title;
+    document.querySelector('meta[property="og:description"]').content = description;
+    document.querySelector('meta[property="og:image"]').content = image;
+    document.querySelector('meta[property="og:url"]').content = url;
+    document.querySelector('meta[name="twitter:title"]').content = title;
+    document.querySelector('meta[name="twitter:description"]').content = description;
+    document.querySelector('meta[name="twitter:image"]').content = image;
+  }
+
+  // ── State
+  let activeSection = 'home';
+  let activeTab = 'coastside';
+  let activeSize = 'all';
+  let lightboxWork = null;
+  let lightboxSlide = 0;
+
+  const WORK_ALIASES = {
+    "mile rock beach": "Mile Rock Beach, San Francisco",
+    "mori point looking north": "Mori Point: Looking North",
+    "mori point looking south": "Mori Point: Looking South",
+    "sail rock at mavericks": "Sail Rock from Maverick's Beach",
+    "morning fog": "Morning Fog and Dew",
+    "memorial county park and pescadero creek": "Pescadero Creek",
+    "oxalis season on the medians": "Oxalis Season on the Medians, El Granada",
+    "flower power at ross' cove": "Flower Power at Ross Cove",
+    "flower power at ross cove": "Flower Power at Ross Cove",
+    "fort funston": "Fort Funston",
+    "devil's slide curves": "Devil's Slide Curves",
+    "devil's slide": "Devil's Slide",
+    "wavecrest": "Wavecrest"
+  };
+
+  function findWorkByTitle(raw) {
+    const cleaned = raw.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+    const key = cleaned.toLowerCase();
+    const aliasTitle = WORK_ALIASES[key];
+    if (aliasTitle) {
+      const w = WORKS.find(x => x.title === aliasTitle);
+      if (w) return w;
+    }
+    let w = WORKS.find(x => x.title.toLowerCase() === key);
+    if (w) return w;
+    const esc = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp('^' + esc + '(\\b|$|:|,|\\s)');
+    const candidates = WORKS.filter(x => {
+      const t = x.title.toLowerCase();
+      return t === key || re.test(t) || t.startsWith(key + ' ');
+    });
+    if (!candidates.length) return null;
+    candidates.sort((a, b) => a.title.length - b.title.length);
+    return candidates[0];
+  }
+
+  function workSlug(title) {
+    return title.toLowerCase()
+      .replace(/[''']/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+  }
+
+  function findWorkBySlug(slug) {
+    return WORKS.find(w => workSlug(w.title) === slug);
+  }
+
+  function findWorkByImage(filename) {
+    const base = filename.replace(/_orig(?=\.)/, '').replace(/-copy(?=\.)/, '');
+    return WORKS.find(w => {
+      if (!w.image) return false;
+      const wi = w.image.replace(/_orig(?=\.)/, '').replace(/-copy(?=\.)/, '');
+      return w.image === filename || wi === base || w.image.includes(base.split('.')[0]);
+    });
+  }
+
+  function setWorkTab(section) {
+    activeTab = section;
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.section === section);
+    });
+  }
+
+  function openWork(w, opts) {
+    opts = opts || {};
+    if (!w || !w.image) return;
+    setWorkTab(w.section);
+    showSection('work', {
+      skipHash: true,
+      skipBlogRender: true,
+      skipScroll: opts.skipScroll,
+      skipGalleryRender: true
+    });
+    history.replaceState(null, '', '#work/' + workSlug(w.title));
+    renderGallery();
+    openLightbox(w);
+    setPageMeta({
+      title: w.title + ' — Wild and Wooly World',
+      description: w.description || SITE_META.description,
+      image: SITE_META.baseUrl + '/' + (w.imageUrl || 'images/' + w.image).replace(/^\//, ''),
+      path: 'index.html#work/' + workSlug(w.title)
+    });
+  }
+
+  function splitAwardParts(text) {
+    const parts = [];
+    let current = '';
+    let depth = 0;
+    for (const ch of text) {
+      if (ch === '(') depth++;
+      else if (ch === ')') depth = Math.max(0, depth - 1);
+      if (ch === ',' && depth === 0) {
+        if (current.trim()) parts.push(current.trim());
+        current = '';
+      } else {
+        current += ch;
+      }
+    }
+    if (current.trim()) parts.push(current.trim());
+    return parts;
+  }
+
+  function openWorkByTitle(title) {
+    const w = findWorkByTitle(title) || WORKS.find(x => x.title === title);
+    openWork(w);
+  }
+
+  function initShowPieceLinks() {
+    const preview = document.createElement('div');
+    preview.className = 'show-piece-preview';
+    preview.innerHTML = '<img src="" alt=""><span></span>';
+    document.body.appendChild(preview);
+    const previewImg = preview.querySelector('img');
+    const previewLabel = preview.querySelector('span');
+
+    function hidePreview() {
+      preview.classList.remove('visible');
+    }
+
+    function showPreview(chip, work) {
+      previewImg.src = work.imageUrl;
+      previewImg.alt = work.title;
+      previewLabel.textContent = work.title;
+      const rect = chip.getBoundingClientRect();
+      let left = rect.left;
+      let top = rect.bottom + 8;
+      if (left + 150 > window.innerWidth) left = window.innerWidth - 155;
+      if (top + 130 > window.innerHeight) top = rect.top - 130;
+      preview.style.left = left + 'px';
+      preview.style.top = top + 'px';
+      preview.classList.add('visible');
+    }
+
+    document.querySelectorAll('.show-award').forEach(el => {
+      if (el.querySelector('a[href^="http"]') && !el.textContent.includes(',')) return;
+      if (/new and old pieces|^12 pieces/i.test(el.textContent.trim())) return;
+
+      const anchor = el.querySelector('a[href^="http"]');
+      const anchorHtml = anchor ? anchor.outerHTML : '';
+      let text = el.textContent.trim();
+      if (anchor) text = text.replace(anchor.textContent, '').replace(/\.\s*$/, '').trim();
+
+      if (!text || /^12 pieces/i.test(text)) {
+        return;
+      }
+
+      const parts = splitAwardParts(text);
+      if (!parts.length) return;
+
+      const frag = document.createDocumentFragment();
+      parts.forEach((part, i) => {
+        const work = findWorkByTitle(part);
+        if (work) {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'show-piece-chip';
+          chip.textContent = part;
+          chip.addEventListener('click', () => openWorkByTitle(part));
+          chip.addEventListener('mouseenter', () => showPreview(chip, work));
+          chip.addEventListener('mouseleave', hidePreview);
+          chip.addEventListener('focus', () => showPreview(chip, work));
+          chip.addEventListener('blur', hidePreview);
+          frag.appendChild(chip);
+        } else {
+          frag.appendChild(document.createTextNode(part));
+        }
+        if (i < parts.length - 1) frag.appendChild(document.createTextNode(', '));
+      });
+
+      el.textContent = '';
+      el.appendChild(frag);
+      if (anchorHtml) {
+        el.appendChild(document.createTextNode('. '));
+        el.insertAdjacentHTML('beforeend', anchorHtml);
+      }
+    });
+
+    window.addEventListener('scroll', hidePreview, { passive: true });
+  }
+
+  // ── Mobile nav
+  const navToggle = document.getElementById('nav-toggle');
+  const navMenu = document.getElementById('nav-menu');
+
+  function closeMobileNav() {
+    if (!navMenu || !navToggle) return;
+    navMenu.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Open menu');
+  }
+
+  function toggleMobileNav() {
+    const open = navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  navToggle.addEventListener('click', toggleMobileNav);
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) closeMobileNav();
+  });
+
+  // ── Navigation
+  function showSection(name, opts) {
+    opts = opts || {};
+    closeMobileNav();
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('section-' + name).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + name);
+    if (navEl) navEl.classList.add('active');
+    else if (name === 'blog') {
+      const aboutNav = document.getElementById('nav-about');
+      if (aboutNav) aboutNav.classList.add('active');
+    }
+    activeSection = name;
+    if (name === 'work' && !opts.skipGalleryRender) renderGallery();
+    if (name === 'about') renderAboutNotes();
+    if (name === 'blog' && !opts.skipBlogRender) renderBlog(opts.blogSlug || null);
+    if (!opts.skipScroll) window.scrollTo(0, 0);
+    if (!opts.skipHash) {
+      history.replaceState(null, '', name === 'home' ? 'index.html' : `#${name}`);
+    }
+    if (name === 'home') setPageMeta();
+    else if (name === 'work' && !location.hash.startsWith('#work/')) setPageMeta({ path: 'index.html#work' });
+    else if (name === 'about') setPageMeta({ path: 'index.html#about' });
+    else if (name === 'shows') setPageMeta({ path: 'index.html#shows' });
+    else if (name === 'contact') setPageMeta({ path: 'index.html#contact' });
+    else if (name === 'places') setPageMeta({ path: 'index.html#places' });
+    return false;
+  }
+
+  function scrollAboutAnchor(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showAboutAnchor(id) {
+    showSection('about', { skipHash: true, skipScroll: true });
+    history.replaceState(null, '', '#' + id);
+    requestAnimationFrame(() => scrollAboutAnchor(id));
+    return false;
+  }
+
+  function showBlogPost(slug) {
+    showSection('blog', { skipHash: true, blogSlug: slug });
+    history.replaceState(null, '', '#blog/' + slug);
+    const post = getBlogPost(slug);
+    if (post) {
+      setPageMeta({
+        title: post.title + ' — Studio notes',
+        description: getBlogPreview(post) || SITE_META.description,
+        image: post.image
+          ? SITE_META.baseUrl + '/images/' + post.image
+          : SITE_META.image,
+        path: 'index.html#blog/' + slug
+      });
+    }
+  }
+
+  function showBlogIndex() {
+    showAboutAnchor('about-notes');
+  }
+
+  function routeFromHash() {
+    const hash = location.hash.slice(1);
+    if (hash.startsWith('work/')) {
+      const slug = hash.slice(5);
+      const w = findWorkBySlug(slug);
+      if (w) {
+        openWork(w, { skipScroll: true });
+      } else {
+        showSection('work', { skipHash: true, skipScroll: true, skipBlogRender: true });
+      }
+      return;
+    }
+    if (hash.startsWith('blog/')) {
+      const slug = hash.slice(5);
+      if (getBlogPost(slug)) {
+        showSection('blog', { skipHash: true, skipScroll: true, blogSlug: slug });
+      } else {
+        showAboutAnchor('about-notes');
+      }
+      return;
+    }
+    if (hash === 'blog' || hash === 'about-notes') {
+      showSection('about', { skipHash: true, skipScroll: true });
+      renderAboutNotes();
+      requestAnimationFrame(() => scrollAboutAnchor('about-notes'));
+      if (hash === 'blog') history.replaceState(null, '', '#about-notes');
+      return;
+    }
+    if (hash === 'about-bio' || hash === 'about-process') {
+      showSection('about', { skipHash: true, skipScroll: true });
+      renderAboutNotes();
+      requestAnimationFrame(() => scrollAboutAnchor(hash));
+      return;
+    }
+    if (hash === 'about') {
+      showSection('about', { skipHash: true, skipScroll: true });
+      renderAboutNotes();
+      requestAnimationFrame(() => scrollAboutAnchor('about-bio'));
+      return;
+    }
+    if (hash && document.getElementById('section-' + hash)) {
+      showSection(hash);
+      return;
+    }
+    const pieceParam = new URLSearchParams(location.search).get('piece');
+    if (pieceParam) {
+      document.getElementById('contact-piece').value = pieceParam;
+      showSection('contact');
+    }
+  }
+
+  // ── Gallery rendering
+  function renderGallery() {
+    const grid = document.getElementById('gallery-grid');
+    const available = WORKS.filter(w =>
+      w.image &&
+      w.section === activeTab &&
+      w.status === 'available' &&
+      (activeSize === 'all' || w.size === activeSize)
+    );
+    const sold = WORKS.filter(w =>
+      w.image &&
+      w.section === activeTab &&
+      w.status === 'sold' &&
+      (activeSize === 'all' || w.size === activeSize)
+    );
+
+    grid.innerHTML = '';
+
+    available.forEach(w => grid.appendChild(makeCard(w)));
+
+    if (sold.length) {
+      const divider = document.createElement('div');
+      divider.className = 'sold-divider';
+      divider.style.gridColumn = '1 / -1';
+      divider.textContent = 'Past Works';
+      grid.appendChild(divider);
+      sold.forEach(w => grid.appendChild(makeCard(w)));
+    }
+  }
+
+  function makeCard(w) {
+    const card = document.createElement('div');
+    card.className = 'work-card' + (w.status === 'sold' ? ' sold' : '');
+    card.onclick = () => openLightbox(w);
+
+    const priceHtml = w.status === 'sold'
+      ? ''
+      : w.price
+        ? `<div class="work-price">$${w.price.toLocaleString()}</div>`
+        : `<div class="work-price inquire">Inquire for pricing</div>`;
+
+    const multi = w.imageUrls && w.imageUrls.length > 1;
+    const photosBadge = multi
+      ? `<div class="photos-badge">${w.imageUrls.length} photos</div>`
+      : '';
+
+    card.innerHTML = `
+      <div class="work-img-wrap">
+        <img src="${w.imageUrl}" alt="${w.title}" loading="lazy">
+        ${w.status === 'sold' ? '<div class="sold-badge">Sold</div>' : ''}
+        ${photosBadge}
+      </div>
+      <div class="work-info">
+        <div class="work-title">${w.title}</div>
+        <div class="work-meta">${w.dimensions ? w.dimensions + '" &nbsp;·&nbsp; ' : ''}Needle-felted wool</div>
+        ${w.description ? `<div class="work-desc">${w.description}</div>` : ''}
+        ${priceHtml}
+      </div>`;
+    return card;
+  }
+
+  // ── Tab switching
+  document.getElementById('section-tabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeTab = btn.dataset.section;
+    renderGallery();
+  });
+
+  // ── Size filter
+  document.querySelector('.filter-row').addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeSize = btn.dataset.size;
+    renderGallery();
+  });
+
+  // ── Lightbox
+  function updateLightboxSlide() {
+    if (!lightboxWork || !lightboxWork.imageUrls) return;
+    const urls = lightboxWork.imageUrls;
+    lightboxSlide = ((lightboxSlide % urls.length) + urls.length) % urls.length;
+    document.getElementById('lb-img').src = urls[lightboxSlide];
+    document.getElementById('lb-img').alt = lightboxWork.title;
+    const multi = urls.length > 1;
+    document.getElementById('lb-prev').classList.toggle('hidden', !multi);
+    document.getElementById('lb-next').classList.toggle('hidden', !multi);
+    const dots = document.getElementById('lb-dots');
+    dots.classList.toggle('hidden', !multi);
+    if (multi) {
+      dots.innerHTML = urls.map((_, i) =>
+        `<button type="button" class="lightbox-dot${i === lightboxSlide ? ' active' : ''}" data-i="${i}" aria-label="Image ${i + 1}"></button>`
+      ).join('');
+    } else {
+      dots.innerHTML = '';
+    }
+    const countEl = document.getElementById('lb-photo-count');
+    countEl.classList.toggle('hidden', !multi);
+    if (multi) countEl.textContent = `Photo ${lightboxSlide + 1} of ${urls.length}`;
+    const thumbsEl = document.getElementById('lb-thumbs');
+    thumbsEl.classList.toggle('hidden', !multi);
+    if (multi) {
+      thumbsEl.innerHTML = urls.map((url, i) =>
+        `<button type="button" class="lightbox-thumb${i === lightboxSlide ? ' active' : ''}" data-i="${i}" aria-label="View photo ${i + 1}">
+          <img src="${url}" alt="">
+        </button>`
+      ).join('');
+    } else {
+      thumbsEl.innerHTML = '';
+    }
+  }
+
+  function openLightbox(w) {
+    lightboxWork = w;
+    lightboxSlide = 0;
+    document.getElementById('lb-title').textContent = w.title;
+    document.getElementById('lb-meta').innerHTML =
+      (w.dimensions ? w.dimensions + '" &nbsp;·&nbsp; ' : '') +
+      'Needle-felted wool on linen' +
+      (w.status === 'sold' ? '<br><strong style="color:#c9b48a">Sold</strong>' : '');
+    document.getElementById('lb-price').textContent =
+      w.status === 'sold' || w.price === null ? '' :
+      w.price ? '$' + w.price.toLocaleString() : '';
+    document.getElementById('lb-desc').textContent = w.description || '';
+    document.getElementById('lb-inquire').style.display =
+      (w.status === 'sold' || w.price === null) ? 'none' : 'inline-block';
+    const multi = w.imageUrls && w.imageUrls.length > 1;
+    const hintEl = document.getElementById('lb-hint');
+    if (multi && !sessionStorage.getItem('ww-lightbox-hint-seen')) {
+      hintEl.classList.remove('hidden');
+      sessionStorage.setItem('ww-lightbox-hint-seen', '1');
+    } else {
+      hintEl.classList.add('hidden');
+    }
+    updateLightboxSlide();
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function dismissLightboxHint() {
+    document.getElementById('lb-hint').classList.add('hidden');
+  }
+
+  document.getElementById('lb-prev').addEventListener('click', e => {
+    e.stopPropagation();
+    if (!lightboxWork) return;
+    lightboxSlide--;
+    dismissLightboxHint();
+    updateLightboxSlide();
+  });
+
+  document.getElementById('lb-next').addEventListener('click', e => {
+    e.stopPropagation();
+    if (!lightboxWork) return;
+    lightboxSlide++;
+    dismissLightboxHint();
+    updateLightboxSlide();
+  });
+
+  document.getElementById('lb-dots').addEventListener('click', e => {
+    const dot = e.target.closest('.lightbox-dot');
+    if (!dot) return;
+    e.stopPropagation();
+    lightboxSlide = parseInt(dot.dataset.i, 10);
+    dismissLightboxHint();
+    updateLightboxSlide();
+  });
+
+  document.getElementById('lb-thumbs').addEventListener('click', e => {
+    const thumb = e.target.closest('.lightbox-thumb');
+    if (!thumb) return;
+    e.stopPropagation();
+    lightboxSlide = parseInt(thumb.dataset.i, 10);
+    dismissLightboxHint();
+    updateLightboxSlide();
+  });
+
+  // Touch swipe for lightbox carousel
+  (function () {
+    const wrap = document.querySelector('.lightbox-img-wrap');
+    let startX = 0;
+    let startY = 0;
+    wrap.addEventListener('touchstart', e => {
+      if (!e.changedTouches.length) return;
+      startX = e.changedTouches[0].screenX;
+      startY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    wrap.addEventListener('touchend', e => {
+      if (!lightboxWork || !lightboxWork.imageUrls || lightboxWork.imageUrls.length < 2) return;
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].screenX - startX;
+      const dy = e.changedTouches[0].screenY - startY;
+      if (Math.abs(dx) < 50 || Math.abs(dy) > Math.abs(dx)) return;
+      e.preventDefault();
+      lightboxSlide += dx < 0 ? 1 : -1;
+      dismissLightboxHint();
+      updateLightboxSlide();
+    }, { passive: false });
+  })();
+
+  function inquireAboutPiece() {
+    if (!lightboxWork) return;
+    const title = lightboxWork.title;
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+    document.getElementById('contact-piece').value = title;
+    showSection('contact');
+    document.getElementById('contact-message').focus();
+  }
+
+  document.getElementById('lb-inquire').addEventListener('click', inquireAboutPiece);
+
+  function closeLightbox(e) {
+    if (e && e.target !== document.getElementById('lightbox') && !e.target.classList.contains('lightbox-close')) return;
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    const lbOpen = document.getElementById('lightbox').classList.contains('open');
+    if (e.key === 'Escape' && lbOpen) {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    if (!lbOpen || !lightboxWork || !lightboxWork.imageUrls || lightboxWork.imageUrls.length < 2) return;
+    if (e.key === 'ArrowLeft') { lightboxSlide--; updateLightboxSlide(); }
+    if (e.key === 'ArrowRight') { lightboxSlide++; updateLightboxSlide(); }
+  });
+
+  // ── Contact form (Formspree)
+  document.getElementById('contact-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const form = e.target;
+    const statusEl = document.getElementById('contact-status');
+    const submitBtn = document.getElementById('contact-submit');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    statusEl.classList.add('hidden');
+
+    const data = new FormData(form);
+    const piece = data.get('piece');
+    if (piece) data.set('_subject', `Wild & Wooly World inquiry: ${piece}`);
+    else data.set('_subject', 'Wild & Wooly World inquiry');
+
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID}`, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        form.reset();
+        statusEl.textContent = 'Message sent. Thank you — Birgitta will be in touch soon.';
+        statusEl.className = 'contact-status success';
+      } else {
+        throw new Error('Send failed');
+      }
+    } catch {
+      statusEl.textContent = 'Something went wrong. Please try again in a moment.';
+      statusEl.className = 'contact-status error';
+    }
+
+    statusEl.classList.remove('hidden');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send message';
+  });
+
+  // ── Blog
+  function renderNotesCardsHtml() {
+    return BLOG_POSTS.map(post => {
+      const thumb = post.image
+        ? `<img class="blog-index-thumb" src="images/${post.image}" alt="" loading="lazy">`
+        : '';
+      const cls = post.image ? 'blog-index-item' : 'blog-index-item no-thumb';
+      const preview = getBlogPreview(post);
+      return `
+      <a href="#blog/${post.slug}" class="${cls}" onclick="showBlogPost('${post.slug}'); return false;">
+        ${thumb}
+        <div>
+          <div class="blog-post-date">${post.date}</div>
+          <div class="blog-post-title">${post.title}</div>
+          ${preview ? `<div class="blog-index-excerpt">${preview}</div>` : ''}
+        </div>
+      </a>`;
+    }).join('');
+  }
+
+  function renderAboutNotes() {
+    const list = document.getElementById('about-notes-list');
+    if (list) list.innerHTML = renderNotesCardsHtml();
+  }
+
+  function renderBodyHtml(post) {
+    const parts = [];
+    let quoteItems = [];
+    function flushQuotes() {
+      if (!quoteItems.length) return;
+      parts.push(`<ul class="blog-quote-list">${quoteItems.map(q =>
+        `<li>${q}</li>`
+      ).join('')}</ul>`);
+      quoteItems = [];
+    }
+    post.body.forEach(p => {
+      if (p.startsWith('- "')) {
+        quoteItems.push(p.slice(3).replace(/"$/, ''));
+      } else {
+        flushQuotes();
+        parts.push(`<p>${p}</p>`);
+      }
+    });
+    flushQuotes();
+    return parts.join('');
+  }
+
+  function renderPostHtml(post, full) {
+    if (!full) return '';
+    const layout = post.layout || (post.gallery && post.gallery.length ? 'hero-gallery' : 'standard');
+    const bodyHtml = `<div class="blog-post-body">${renderBodyHtml(post)}</div>`;
+
+    if (layout === 'split' && post.image) {
+      const imgHtml = `<img class="blog-post-img" src="images/${post.image}" alt="${post.title}" loading="lazy">`;
+      return `<div class="blog-layout-split">${bodyHtml}${imgHtml}</div>`;
+    }
+
+    if (layout === 'prose') {
+      return bodyHtml;
+    }
+
+    if (layout === 'hero-gallery') {
+      const heroHtml = post.image
+        ? `<figure class="blog-layout-hero">
+            <img class="blog-post-hero-img" src="images/${post.image}" alt="${post.imageCaption || post.title}" loading="lazy">
+            ${post.imageCaption ? `<figcaption class="blog-post-caption">${post.imageCaption}</figcaption>` : ''}
+          </figure>`
+        : '';
+      const galleryHtml = post.gallery && post.gallery.length
+        ? `<div class="blog-gallery">${post.gallery.map(f =>
+            `<img src="images/${f}" alt="" loading="lazy">`
+          ).join('')}</div>`
+        : '';
+      return `${heroHtml}${bodyHtml}${galleryHtml}`;
+    }
+
+    const imgHtml = post.image
+      ? `<img class="blog-post-img" src="images/${post.image}" alt="" loading="lazy">` +
+        (post.imageCaption ? `<div class="blog-post-caption">${post.imageCaption}</div>` : '')
+      : '';
+    const galleryHtml = post.gallery && post.gallery.length
+      ? `<div class="blog-gallery">${post.gallery.map(f =>
+          `<img src="images/${f}" alt="" loading="lazy">`
+        ).join('')}</div>`
+      : '';
+    return `${imgHtml}${galleryHtml}${bodyHtml}`;
+  }
+
+  function renderBlog(slug) {
+    const list = document.getElementById('blog-list');
+
+    if (!slug) {
+      showAboutAnchor('about-notes');
+      return;
+    }
+
+    const post = getBlogPost(slug);
+    if (!post) { showBlogIndex(); return; }
+    list.innerHTML = `
+        <a href="#about-notes" class="blog-back" onclick="showAboutAnchor('about-notes'); return false;">← Back to Studio notes</a>
+        <article class="blog-post" style="padding-top:0;border:none;">
+          <div class="blog-post-date">${post.date}</div>
+          <h2 class="blog-post-title">${post.title}</h2>
+          ${renderPostHtml(post, true)}
+        </article>`;
+    setPageMeta({
+      title: post.title + ' — Studio notes',
+      description: getBlogPreview(post) || SITE_META.description,
+      image: post.image ? SITE_META.baseUrl + '/images/' + post.image : SITE_META.image,
+      path: 'index.html#blog/' + slug
+    });
+  }
+
+  window.addEventListener('hashchange', routeFromHash);
+
+  // ── Highlight grid (home page)
+  const HIGHLIGHTS = [
+    'bbower-devil-s-slide-2019-fiber-49x32-6000-copy.jpeg',
+    'bbower-pigeon-point-2018-fiber-2500_orig.jpeg',
+    'bbower-surfers-beach-2019-fiber-33x46-6000_orig.jpeg',
+    'bbower-pescaderocreek-53x25.jpeg',
+    'bbower-tide-pool-2017-fiber-shells-beads-2500_orig.jpeg',
+    'bbower-pacifica-beach-16-5x20_orig.jpeg',
+  ];
+  const HIGHLIGHT_TITLES = [
+    "Devil's Slide", "Pigeon Point Lighthouse", "Surfers Beach",
+    "Pescadero Creek", "Tide Pool", "Pacifica Beach"
+  ];
+  const hGrid = document.getElementById('highlight-grid');
+  HIGHLIGHTS.forEach((img, i) => {
+    const card = document.createElement('div');
+    card.className = 'highlight-card';
+    card.onclick = () => {
+      const w = WORKS.find(x => x.title === HIGHLIGHT_TITLES[i])
+        || findWorkByTitle(HIGHLIGHT_TITLES[i])
+        || findWorkByImage(img);
+      if (w) openWork(w);
+      else showSection('work');
+    };
+    card.innerHTML = `
+      <img src="${IMG_DIR}${img}" alt="${HIGHLIGHT_TITLES[i]}" loading="lazy">
+      <div class="highlight-card-label">${HIGHLIGHT_TITLES[i]}</div>`;
+    hGrid.appendChild(card);
+  });
+
+  // Deep-link: index.html#work, #blog/slug, etc.
+  routeFromHash();
+  initShowPieceLinks();
+</script>
+</body>
+</html>
