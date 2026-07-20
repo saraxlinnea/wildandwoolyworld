@@ -1,30 +1,10 @@
 # Wild and Wooly World
 
-Portfolio site for Birgitta Bower — needle-felted fiber art of the California coast.
+Portfolio site for Birgitta Bower: Needle-felted fiber art of the California coast.
 
-## Local preview
-
-```bash
-python3 -m http.server 8888
-```
-
-Open [http://localhost:8888](http://localhost:8888).
-
-## Editing the catalog
-
-Update works in `works.js` only. Fields:
-
-| Field | Notes |
-|-------|--------|
-| `title`, `section` | section: coastside, landscape, forest, birds, neighborhood |
-| `dimensions` | inches, e.g. `"26 × 49"` |
-| `price` | number, or `null` |
-| `status` | `"available"` or `"sold"` |
-| `image` / `images` | filenames under `images/` |
-| `description` | short story of the piece |
-| `location` | optional `{ lat, lng }` for the Places map |
-
-Blog posts live in `blog.js`.
+## Live site
+- **Production (current):** [https://www.wildandwoolyworld.com/](https://www.wildandwoolyworld.com/)
+- **This rebuild (code):** [https://github.com/saraxlinnea/wildandwoolyworld](https://github.com/saraxlinnea/wildandwoolyworld)
 
 ## Site structure
 
